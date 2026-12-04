@@ -1,9 +1,27 @@
 from Process import Process
 
+# DIFERENCIAS ENTRE LAS POLÍTICAS:
+#   Prioridad en cola de LISTO: FIFO y MCP
+#   QUANTUM de Tiempo de Procesador: RR y DEMÁS
+
+def choosingPolitic():
+
+    option = "validToWhile"
+    while(option not in  ("rr", "f", "mcp")):
+        option = input("Que política desea usar??\nRound Robin: rr\nFifo: f\nMas Corto Primero: mcp\n\nIngrese opcion... ")
+    return option
+        
 def startExecution():
-    # TODO-> comienzo de discriminacion de procesos ...
-    ...
     
+    politic = choosingPolitic()
+    
+    index = 0 # guia para exeMatrix
+    while(remaining_processes != 0):
+        
+        # TODO-> comienzo de discriminacion de procesos ...
+        ...
+    
+
 def fillLlamada(exeMatrix): # TODO->
 
     aux = 0
@@ -14,11 +32,16 @@ def fillLlamada(exeMatrix): # TODO->
         exeMatrix[INDEX_CALL_IN].append("     ") # espacio justo para por ej: " 3P1 "
         if i == processes[aux].call:
 
-            exeMatrix[INDEX_CALL_IN][i] = f"  {processes[aux].call:<3}"
+            if i < 10:
+                        exeMatrix[INDEX_CALL_IN][i] = f"  {processes[aux].call:<3}"
+            if i < 100:
+                exeMatrix[INDEX_CALL_IN][i] = f"  {processes[aux].call:<2} "
+            else:
+                exeMatrix[INDEX_CALL_IN][i] = f" {processes[aux].call:<2} "
+
             aux += 1
             
-    # TODO-> ver como concatenar lo con el espacio            
-
+    # TODO-> ver como concatenar lo con el espacio
 
 def showHeaderMatrix(HEADER_MATRIX, exeMatrix):
 
@@ -51,10 +74,10 @@ def ask4Gusts():
 
 # ---------- Variables ----------
 
-ENTRY_EXIT = 3  # tiempo predeterminado que demoran los procesos en pedir datos
-S_O_USAGE = 1  # timepo que hace uso
+ENTRY_EXIT = 3  # tiempo predeterminado que demoran los procesos para entrada y salida de datos
+S_O_USAGE = 1  # tiempo que hace uso
 QUANTUM = 2  # quantum de tiempo para Round Robin
-all_Finished = False  # estara en FALSE hasta que todos los procesos finalicen
+remaining_processes = 4  # bajara de 1 en 1 cunando cada procesos finalicen
 total_time_executed = 0  # tiempo total usado del Procesador
 
 INDEX_CALL_IN = 12
@@ -99,7 +122,7 @@ exeMatrix = [
     [],
     [],
     [],
-    ["0    "], # con esos espacios tienen que quedar
+    [], # con esos espacios tienen que quedar
     [],
 ]
 
@@ -114,7 +137,7 @@ exeMatrix = [
 # p4 = createProcess("P4")
 # print(p4)
 
-p1 = Process("P1", 1, [2, 3])
+p1 = Process("P1", 0, [2, 3])
 p2 = Process("P2", 2, [3, 1, 2])
 p3 = Process("P3", 4, [2, 2])
 p4 = Process("P4", 6, [3, 1])
