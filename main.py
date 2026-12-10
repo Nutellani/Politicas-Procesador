@@ -10,17 +10,27 @@ def choosingPolitic():
     while(option not in  ("rr", "f", "mcp")):
         option = input("Que política desea usar??\nRound Robin: rr\nFifo: f\nMas Corto Primero: mcp\n\nIngrese opcion... ")
     return option
+
+def searchingFirst():
+    ...
         
-def startExecution():
+def startExecution(): # TODO-> comienzo de discriminacion de procesos ...
     
     politic = choosingPolitic()
     
     index = 0 # guia para exeMatrix
+    if index == 0: 
+        searchingFirst()
+    exeMatrix[][index]
+
     while(remaining_processes != 0):
-        
-        # TODO-> comienzo de discriminacion de procesos ...
+
+        # ver si procesador esta ocupado
+        # hay nuevo ?
+        # hay en bloqueado ?
+        # verificar prioridad en cola de LISTO
         ...
-    
+
 
 def fillLlamada(exeMatrix): # TODO->
 
@@ -105,7 +115,7 @@ HEADER_MATRIX = [
     ["    L    ", " P4   "],
     ["         ", " S.O. "],
     [" Tiempo  ", "      "],
-    ["Llamada: ", "      "],
+    ["Llamada: ", "      "], 
 ]
 
 # ---------- Matriz De Ejecicion ----------                                                                                                             me jijié
@@ -122,7 +132,7 @@ exeMatrix = [
     [],
     [],
     [],
-    [], # con esos espacios tienen que quedar
+    [],
     [],
 ]
 
