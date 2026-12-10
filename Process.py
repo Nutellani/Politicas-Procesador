@@ -8,6 +8,7 @@ class Process:
         self.call = call # tiempo de llegada
         self.gusts = gusts # gusts = rafagas
         self.timeExecuted = 0 # es el tiempo total que lleva ejecutado
+        self.terminated = False
         
     def __str__(self):
         
@@ -17,4 +18,5 @@ class Process:
             Llegada: {self.call}
             Ráfagas: {self.gusts}
             Tiempo Ejecutado: {self.timeExecuted}
+            Proceso terminado: {self.terminated}
         """)
