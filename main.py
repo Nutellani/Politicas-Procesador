@@ -7,25 +7,22 @@ from Process import Process
 def choosingPolitic():
 
     option = "validToWhile"
-    while(option not in  ("rr", "f", "mcp")):
+    while(option not in  ("rr", "f", "mcp")): # TODO-> ver como ORDENAR el processes en mcp
         option = input("Que política desea usar??\nRound Robin: rr\nFifo: f\nMas Corto Primero: mcp\n\nIngrese opcion... ")
     return option
-
-def searchingFirst():
-    ...
         
 def startExecution(): # TODO-> comienzo de discriminacion de procesos ...
     
     politic = choosingPolitic()
-    
-    index = 0 # guia para exeMatrix
-    if index == 0: 
-        searchingFirst()
-    exeMatrix[][index]
 
+    index = processes[0].call
+    
     while(remaining_processes != 0):
+        exeMatrix[][index]
 
         # ver si procesador esta ocupado
+            # ver si sigue en rafagas
+            
         # hay nuevo ?
         # hay en bloqueado ?
         # verificar prioridad en cola de LISTO
@@ -37,14 +34,14 @@ def fillLlamada(exeMatrix): # TODO->
     aux = 0
 
     # calls[3] -> es el ultimo valor a rellenar en Llamada: y el +1 es porque se empieza del cero
-    for i in range(processes[3].call + 1):
+    for i in range(processes[0].call, processes[3].call + 1):
 
         exeMatrix[INDEX_CALL_IN].append("     ") # espacio justo para por ej: " 3P1 "
         if i == processes[aux].call:
 
             if i < 10:
-                        exeMatrix[INDEX_CALL_IN][i] = f"  {processes[aux].call:<3}"
-            if i < 100:
+                exeMatrix[INDEX_CALL_IN][i] = f"  {processes[aux].call:<3}"
+            elif i < 100:
                 exeMatrix[INDEX_CALL_IN][i] = f"  {processes[aux].call:<2} "
             else:
                 exeMatrix[INDEX_CALL_IN][i] = f" {processes[aux].call:<2} "
@@ -115,7 +112,7 @@ HEADER_MATRIX = [
     ["    L    ", " P4   "],
     ["         ", " S.O. "],
     [" Tiempo  ", "      "],
-    ["Llamada: ", "      "], 
+    ["Llamada: ", "      "],
 ]
 
 # ---------- Matriz De Ejecicion ----------                                                                                                             me jijié
