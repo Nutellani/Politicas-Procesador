@@ -13,21 +13,40 @@ def choosingPolitic():
         
 def startExecution(): # TODO-> comienzo de discriminacion de procesos ...
     
-    politic = choosingPolitic()
+    politic = choosingPolitic() # TODO-> YA ESTÁ AGREGADO, falta ver como agregarlo al proyecto...
 
     index = processes[0].call
     
     while(remaining_processes != 0):
-        exeMatrix[][index]
 
         # ver si procesador esta ocupado
-            # ver si sigue en rafagas
-            
-        # hay nuevo ?
-        # hay en bloqueado ?
-        # verificar prioridad en cola de LISTO
-        ...
+        if exeMatrix[INDEX_EXE][index] != None:
 
+            # replicar_dependiendo_de_rafagas()
+                # cambiar estado a listo/bloq/terminado
+            ...
+            
+        elif exeMatrix[INDEX_SO][index] == None:
+
+            # hacer/cambiar_estado_del_proceso()
+            # mover_dsps_de_verificar_estado_del_proceso()
+            ...
+        
+        elif exeMatrix[INDEX_CALL_IN][index] != None:
+
+            # hay nuevo ?
+            # mandarlo al exe
+            ...
+
+        elif exeMatrix[INDEX_SO][index] != None:
+            
+            # hay en bloqueado ?
+                # bloq_to_LISTO()
+
+            # verificar prioridad en cola de LISTO
+                # LISTO_to_EXE_depend_politic()
+            ...
+        ...
 
 def fillLlamada(exeMatrix): # TODO->
 
@@ -87,6 +106,8 @@ QUANTUM = 2  # quantum de tiempo para Round Robin
 remaining_processes = 4  # bajara de 1 en 1 cunando cada procesos finalicen
 total_time_executed = 0  # tiempo total usado del Procesador
 
+INDEX_EXE = 5
+INDEX_SO = 10
 INDEX_CALL_IN = 12
 
 # ---------- Orden Prioridades ----------
