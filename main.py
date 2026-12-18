@@ -19,32 +19,38 @@ def startExecution(): # TODO-> comienzo de discriminacion de procesos ...
     
     while(remaining_processes != 0):
 
-        # ver si procesador esta ocupado
+        # Ver el estado del PROPCESADOR
         if exeMatrix[INDEX_EXE][index] != None:
 
-            # replicar_dependiendo_de_rafagas()
-                # cambiar estado a listo/bloq/terminado
-            ...
-            
-        elif exeMatrix[INDEX_SO][index] == None:
+            # if has_remaining_gusts():
+                # reply_grid_once()
+                # restar una rafaga
 
+            # elif: hacer/cambiar_estado_del_proceso()
+            ...
+
+        if exeMatrix[INDEX_CALL_IN][index] != None:
+
+            # if is_processing():
+                # alargar las llegadas
             # hacer/cambiar_estado_del_proceso()
-            # mover_dsps_de_verificar_estado_del_proceso()
+            # mandar_Proceso_de_Nuevo_a_Listo()
             ...
         
-        elif exeMatrix[INDEX_CALL_IN][index] != None:
+        if exeMatrix[INDEX_BLOCKED][index] != None:
 
-            # hay nuevo ?
-            # mandarlo al exe
+            # if blocked_ones(): (REVISAR LOS 4)
+                # if check_gusts_E/S()
+                    # reply_grid_once()
+                # elif != is_processing():
+                    # hacer/cambiar_estado_del_proceso()
+                    # mandar_Proceso_de_Bloq_a_Listo()
             ...
 
-        elif exeMatrix[INDEX_SO][index] != None:
-            
-            # hay en bloqueado ?
-                # bloq_to_LISTO()
+        if exeMatrix[INDEX_LISTO][index] != None: # TODO-> COMPLETAR
 
-            # verificar prioridad en cola de LISTO
-                # LISTO_to_EXE_depend_politic()
+            # TODO-> hacer cola de procesos para LISTO
+            # first_in_queue()
             ...
         ...
 
@@ -106,8 +112,12 @@ QUANTUM = 2  # quantum de tiempo para Round Robin
 remaining_processes = 4  # bajara de 1 en 1 cunando cada procesos finalicen
 total_time_executed = 0  # tiempo total usado del Procesador
 
+INDEX_FINISHED = 0
+INDEX_BLOCKED = 1 # 1-4
 INDEX_EXE = 5
+INDEX_LISTO = 6 # 6-9
 INDEX_SO = 10
+INDEX_TIME = 11
 INDEX_CALL_IN = 12
 
 # ---------- Orden Prioridades ----------
