@@ -11,10 +11,19 @@ def choosingPolitic():
         option = input("Que política desea usar??\nRound Robin: rr\nFifo: f\nMas Corto Primero: mcp\n\nIngrese opcion... ")
     return option
 
-def has_remaining_gusts(INDEX_EXE, index):
+# def has_remaining_gusts(INDEX_EXE, index):
 
-    if exeMatrix[INDEX_EXE][index]:
-    ...
+#     if exeMatrix[INDEX_EXE][index]:
+#         ...
+
+def isEmpty(exeMatrix, row, col):
+    # Si la columna todavía no existe en esa fila -> está vacía
+    if col >= len(exeMatrix[row]):
+        return True
+    
+    value = exeMatrix[row][col]
+    # Si es None o si es un string de solo espacios -> está vacía
+    return value == None or (isinstance(value, str) and value.strip() == "")
 
 def startExecution(): # TODO-> comienzo de discriminacion de procesos ...
     
@@ -26,24 +35,26 @@ def startExecution(): # TODO-> comienzo de discriminacion de procesos ...
     # TODO -> Hasta aca no hay error ...
 
     while(remaining_processes != 0):
-
+        
         # Ver el estado del PROPCESADOR
-        if exeMatrix[INDEX_EXE][index] != None:
+        if isEmpty(exeMatrix, INDEX_EXE, index):
 
-            if has_remaining_gusts(INDEX_EXE, index):
+            print("Caca")
+            
+            # if has_remaining_gusts(INDEX_EXE, index):
 
-                reply_grid_once()
-            else:
-                substract_gusts()
+            #     reply_grid_once()
+            # else:
+            #     substract_gusts()
             
             # if has_remaining_gusts():
                 # reply_grid_once()
                 # restar una rafaga
 
             # elif: hacer/cambiar_estado_del_proceso()
-        ...
+            ...
 
-        if exeMatrix[INDEX_CALL_IN][index] != None:
+        if isEmpty(exeMatrix, INDEX_CALL_IN, index):
 
             # if is_processing():
                 # alargar las llegadas
@@ -51,7 +62,7 @@ def startExecution(): # TODO-> comienzo de discriminacion de procesos ...
             # mandar_Proceso_de_Nuevo_a_Listo()
             ...
         
-        if exeMatrix[INDEX_BLOCKED][index] != None:
+        if isEmpty(exeMatrix, INDEX_BLOCKED, index):
 
             # if blocked_ones(): (REVISAR LOS 4)
                 # if check_gusts_E/S()
@@ -61,12 +72,13 @@ def startExecution(): # TODO-> comienzo de discriminacion de procesos ...
                     # mandar_Proceso_de_Bloq_a_Listo()
             ...
 
-        if exeMatrix[INDEX_LISTO][index] != None: # TODO-> COMPLETAR
+        if isEmpty(exeMatrix, INDEX_LISTO, index):
 
             # TODO-> hacer cola de procesos para LISTO
             # first_in_queue()
+            
             ...
-        ...
+        
 
 def fillLlamada(exeMatrix): # TODO->
 
