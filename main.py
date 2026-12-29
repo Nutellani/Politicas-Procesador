@@ -10,24 +10,38 @@ def choosingPolitic():
     while(option not in  ("rr", "f", "mcp")): # TODO-> ver como ORDENAR el processes en mcp
         option = input("Que política desea usar??\nRound Robin: rr\nFifo: f\nMas Corto Primero: mcp\n\nIngrese opcion... ")
     return option
-        
+
+def has_remaining_gusts(INDEX_EXE, index):
+
+    if exeMatrix[INDEX_EXE][index]:
+    ...
+
 def startExecution(): # TODO-> comienzo de discriminacion de procesos ...
     
     politic = choosingPolitic() # TODO-> YA ESTÁ AGREGADO, falta ver como agregarlo al proyecto...
 
+    print(processes[0].call)
     index = processes[0].call
-    
+
+    # TODO -> Hasta aca no hay error ...
+
     while(remaining_processes != 0):
 
         # Ver el estado del PROPCESADOR
         if exeMatrix[INDEX_EXE][index] != None:
 
+            if has_remaining_gusts(INDEX_EXE, index):
+
+                reply_grid_once()
+            else:
+                substract_gusts()
+            
             # if has_remaining_gusts():
                 # reply_grid_once()
                 # restar una rafaga
 
             # elif: hacer/cambiar_estado_del_proceso()
-            ...
+        ...
 
         if exeMatrix[INDEX_CALL_IN][index] != None:
 
@@ -187,3 +201,30 @@ fillLlamada(exeMatrix)
 startExecution()
 
 showHeaderMatrix(HEADER_MATRIX, exeMatrix)
+
+# Veo el estado del PROCESADOR:
+# 	Si hay ejecución:
+# 		Ver cuantas ráfagas quedan:
+# 			Si es que hay q replicar la grilla y restar una ráfaga
+# 			Cambiar estado del Proceso:
+# 				Mandar el Proceso a (3) bloq, listo o terminado
+		
+# Ver si hay NUEVO:
+# 	Ver si el Procesador sigue ocupado:
+# 		Correr los llamados
+# 	Cambiar estado del Proceso:
+# 		Mandar el Proceso de Nuevo a Listo
+
+# Ver si hay procesos de BLOQ para mandar a LISTO:
+# 	Ver si siguen ráfaga de E/S
+# 		Continuar las ráfagas
+# 		Cambiar el estado del Procesos:
+# 			Mandar el Proceso a LISTO
+
+# Ver que Proceso de LISTO mandar a EJECUCIÓN
+# 	Discriminación_de_Procesos()
+# 		Cambiar el estado del Procesos:
+# 			Mandar el Proceso a EJECUCIÓN
+
+# Hacer exeMatrix[INDEX_TIME][i] = index
+# Hacer index += 1
