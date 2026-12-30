@@ -11,11 +11,6 @@ def choosingPolitic():
         option = input("Que política desea usar??\nRound Robin: rr\nFifo: f\nMas Corto Primero: mcp\n\nIngrese opcion... ")
     return option
 
-# def has_remaining_gusts(INDEX_EXE, index):
-
-#     if exeMatrix[INDEX_EXE][index]:
-#         ...
-
 def isEmpty(exeMatrix, row, col):
     # Si la columna todavía no existe en esa fila -> está vacía
     if col >= len(exeMatrix[row]):
@@ -25,23 +20,35 @@ def isEmpty(exeMatrix, row, col):
     # Si es None o si es un string de solo espacios -> está vacía
     return value == None or (isinstance(value, str) and value.strip() == "")
 
+def get_by_name(value_aux):
+
+    for process in processes:
+        if (process.name == value_aux):
+            return process
+
+    print("Chamaquín, no encontró nada je")
+    return None
+
+def has_remaining_gusts(INDEX_EXE, index):
+
+    value_aux = exeMatrix[INDEX_EXE][index].strip()
+    process = get_by_name(value_aux)
+
+    how_many_gusts() # TODO -> hacerlo en Process.py
+    if process.gusts[]
+
 def startExecution(): # TODO-> comienzo de discriminacion de procesos ...
     
     politic = choosingPolitic() # TODO-> YA ESTÁ AGREGADO, falta ver como agregarlo al proyecto...
 
-    print(processes[0].call)
     index = processes[0].call
-
-    # TODO -> Hasta aca no hay error ...
 
     while(remaining_processes != 0):
         
         # Ver el estado del PROPCESADOR
-        if isEmpty(exeMatrix, INDEX_EXE, index):
-
-            print("Caca")
+        if not isEmpty(exeMatrix, INDEX_EXE, index):
             
-            # if has_remaining_gusts(INDEX_EXE, index):
+            if has_remaining_gusts(INDEX_EXE, index):
 
             #     reply_grid_once()
             # else:
@@ -52,7 +59,9 @@ def startExecution(): # TODO-> comienzo de discriminacion de procesos ...
                 # restar una rafaga
 
             # elif: hacer/cambiar_estado_del_proceso()
-            ...
+                ...
+        
+        # TODO -> Hasta aca no hay error ...
 
         if isEmpty(exeMatrix, INDEX_CALL_IN, index):
 
@@ -108,6 +117,17 @@ def showHeaderMatrix(HEADER_MATRIX, exeMatrix):
         filaPrint = [HEADER_MATRIX[i], exeMatrix[i]]
         print(filaPrint)
 
+def ask4Gusts():
+    gusts = []
+
+    ammount = int(input("De cuántas ráfagas es este proceso?: "))
+
+    for i in range(ammount):
+        valor = int(input(f"Ingresa el valor de la ráfaga {i + 1}: "))
+        gusts.append(valor)
+
+    return gusts
+
 def createProcess(name):
 
     newProcess = Process()
@@ -119,16 +139,6 @@ def createProcess(name):
 
     return newProcess
 
-def ask4Gusts():
-    gusts = []
-
-    ammount = int(input("De cuántas ráfagas es este proceso?: "))
-
-    for i in range(ammount):
-        valor = int(input(f"Ingresa el valor de la ráfaga {i + 1}: "))
-        gusts.append(valor)
-
-    return gusts
 
 # ---------- Variables ----------
 
@@ -191,6 +201,8 @@ exeMatrix = [
 ]
 
 # ---------- Comienzo Main ----------
+
+# TODO -> DESCOMENTAR AL FINAL DEL PROYECTO
 
 # p1 = createProcess("P1")
 # print(p1)
